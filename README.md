@@ -18,23 +18,23 @@ count — is the edge.
   buyers/sellers, buy/sell SOL volume, a last-40-trade window,
   virtual/real reserves, price, first price, peak price, last-trade
   slot, and completion flag for every mint seen.
-- **10 entry gates**, all must pass: age 25–4000 slots, at least 14
-  trades, at least 9 unique buyers, recent buy-volume share at
-  least 62%, price up 18%–350% versus first price, recent price
-  change positive, real quote reserve 2.5–70 SOL, a trade within
-  the last 40 slots, curve not complete, and never traded before.
+- **10 entry gates**, all must pass: age 80–1500 slots, at least 36
+  trades, at least 20 unique buyers, recent buy-volume share at
+  least 75%, price up 45%–140% versus first price, recent price
+  change positive, real quote reserve 8–35 SOL, a trade within
+  the last 25 slots, curve not complete, and never traded before.
 - **1 momentum score** (buy share, capped price momentum, unique
   buyers, log reserve, recent price change) ranking candidates
   deterministically — score descending, mint ascending tie-break.
-- **5 position slots**, size band 0.14–0.34 SOL scaled by score,
+- **5 position slots**, size band 0.12–0.34 SOL scaled by score,
   capped at 0.88% of the coin's real quote reserve and by free cash
   after a fee cushion; buys under 0.05 SOL are skipped as fee food.
 - **6 exit rules**, always selling the whole position: hard stop at
-  −16%, trailing stop armed at +22% peak and triggered 18% below
-  peak, take profit at +85%, time stop after 2600 slots, flow
-  reversal when recent sell share hits 68%, and inactivity after
+  −10%, trailing stop armed at +25% peak and triggered 20% below
+  peak, take profit at +120%, time stop after 1500 slots, flow
+  reversal when recent sell share hits 62%, and inactivity after
   500 slots without a trade.
-- **3 portfolio guards**: a 110-buy global budget, a two-step
+- **3 portfolio guards**: a 50-buy global budget, a two-step
   drawdown brake (halve size below 8.6 SOL equity, stop new buys
   below 7.8 SOL), and late-window gate relaxation so at least 20
   distinct coins get round trips for the guardrail.

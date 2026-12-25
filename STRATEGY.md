@@ -7,9 +7,14 @@ every sent order pays 0.000105 SOL of transaction fee whether it
 fills or not. A round trip therefore starts about 2.5% underwater
 before price impact. At 0.05 SOL per trade the fixed fee alone is
 0.42% of size. The only way through that friction is to trade fewer,
-larger, better-proven coins — hence 10 entry gates, a 0.14–0.34 SOL
-size band, a 0.05 SOL floor, and a 110-buy global budget across the
-whole window.
+larger, better-proven coins — hence 10 entry gates, a 0.12–0.34 SOL
+size band, a 0.05 SOL floor, and a 50-buy global budget across the
+whole window. Local dev grading confirmed the direction: loosening
+toward ~100 round trips lost over 1 SOL to fees and dead coins,
+while the selective configuration below traded 41 coins at a 29%
+win rate for a positive dev result; pushing selectivity one step
+further (25 coins, 12% win rate) overshot and lost money, so the
+parameters sit at the tested middle, not at an extreme.
 
 ## Inventory
 
@@ -18,26 +23,26 @@ whole window.
   window (slot, side, SOL, user, price), latest reserves, price from
   the virtual reserves ratio, first price, peak price, last-trade
   slot, completion flag.
-- 10 entry gates: age 25–4000 slots; ≥14 trades; ≥9 unique buyers;
-  recent buy-volume share ≥62%; price +18% to +350% versus first
+- 10 entry gates: age 80–1500 slots; ≥36 trades; ≥20 unique buyers;
+  recent buy-volume share ≥75%; price +45% to +140% versus first
   price; recent (≈20 trades) price change positive; real quote
-  reserve 2.5–70 SOL; trade within 40 slots; curve not complete;
+  reserve 8–35 SOL; trade within 25 slots; curve not complete;
   one trade per coin ever (diversification toward the 20-distinct-
   coin guardrail, and no averaging into a loser).
 - 1 momentum score: 34% recent buy share, 24% capped price momentum,
   16% unique buyers (saturating at 30), 14% log real reserve, 12%
   recent price change. Ranking is score descending with mint
   ascending as the deterministic tie-break.
-- Sizing: 0.14 SOL at score 0 rising to 0.34 SOL at score 1, capped
+- Sizing: 0.12 SOL at score 0 rising to 0.34 SOL at score 1, capped
   at 0.88% of real quote reserve (under the 1%-per-batch cap), capped
   by free cash minus pending buys and a two-transaction-fee cushion,
   halved by the drawdown brake below 8.6 SOL equity.
 - 6 exits, whole position each time (partial sells pay the fixed fee
-  again): hard stop −16%; trailing stop armed at +22% peak, firing
-  18% below peak; take profit +85%; time stop 2600 slots; flow
-  reversal at ≥68% recent sell share while price is under +2%;
+  again): hard stop −10%; trailing stop armed at +25% peak, firing
+  20% below peak; take profit +120%; time stop 1500 slots; flow
+  reversal at ≥62% recent sell share while price is under +2%;
   inactivity after 500 slots without a trade.
-- 3 portfolio guards: 110-buy budget; drawdown brake (halve below
+- 3 portfolio guards: 50-buy budget; drawdown brake (halve below
   8.6 SOL equity, stop new buys below 7.8 SOL, exits always allowed);
   late-window relaxation — if more than 120,000 slots have elapsed
   and fewer than 24 buys have been sent, trade/buyer/share/reserve
@@ -50,8 +55,8 @@ whole window.
 ## Payoff shape
 
 The expected profile is a modest win rate with asymmetric payoffs:
-losers are cut at −16% or on flow reversal, winners are allowed to
-run to the trailing stop or +85% take profit. Five slots at up to
+losers are cut at −10% or on flow reversal, winners are allowed to
+run to the trailing stop or +120% take profit. Five slots at up to
 0.34 SOL keep worst-case exposure near 1.7 SOL, far inside the 50%
 drawdown guardrail, while still sizing large enough that fixed fees
 are noise.

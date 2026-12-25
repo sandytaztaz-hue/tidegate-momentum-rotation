@@ -14,11 +14,11 @@ Design inventory (counts are load-bearing, not decoration):
     price, first price, peak price, last-trade slot, complete flag)
   * 10 entry gates that must all pass before a buy is considered
   * 1 momentum score ranking candidates when slots are scarce
-  * 5 position slots, size band 0.14-0.34 SOL scaled by score and
+  * 5 position slots, size band 0.12-0.34 SOL scaled by score and
     capped at 0.88% of the coin's real quote reserve
   * 6 exit rules: hard stop, trailing stop, take profit, time stop,
     flow reversal, inactivity
-  * 3 portfolio guards: 110-buy global budget, two-step drawdown
+  * 3 portfolio guards: 50-buy global budget, two-step drawdown
     brake, late-window gate relaxation toward the 20-coin guardrail
   * deterministic wire handling: hello/batch/done JSON lines on
     stdin, exactly one reply line per batch echoing seq, orders with
@@ -42,8 +42,8 @@ LAMPORTS_PER_SOL = 1_000_000_000
 # --- sizing / portfolio constants -------------------------------------
 MAX_OPEN_POSITIONS = 5
 MAX_ORDERS_PER_BATCH = 16
-GLOBAL_BUY_BUDGET = 110
-SIZE_MIN_SOL = 0.14
+GLOBAL_BUY_BUDGET = 50          # fewer, larger, proven trades only
+SIZE_MIN_SOL = 0.12
 SIZE_MAX_SOL = 0.34
 SIZE_FLOOR_SOL = 0.05          # never send a buy smaller than this
 RESERVE_CAP_FRACTION = 0.0088  # 0.88% of real quote reserve (< 1% cap)
@@ -52,25 +52,25 @@ SELL_SLIPPAGE_BPS = 1200
 TX_FEE_LAMPORTS = 105_000
 
 # --- entry gate thresholds --------------------------------------------
-AGE_MIN_SLOTS = 25
-AGE_MAX_SLOTS = 4000
-MIN_TRADES = 14
-MIN_UNIQUE_BUYERS = 9
-MIN_RECENT_BUY_SHARE = 0.62
-PRICE_GAIN_MIN = 1.18          # price vs first price: at least +18%
-PRICE_GAIN_MAX = 4.50          # ... and at most +350%
-RESERVE_MIN_SOL = 2.5
-RESERVE_MAX_SOL = 70.0
-RECENT_ACTIVITY_SLOTS = 40
+AGE_MIN_SLOTS = 80
+AGE_MAX_SLOTS = 1500
+MIN_TRADES = 36
+MIN_UNIQUE_BUYERS = 20
+MIN_RECENT_BUY_SHARE = 0.75
+PRICE_GAIN_MIN = 1.45          # price vs first price: at least +45%
+PRICE_GAIN_MAX = 2.40          # ... and at most +140%
+RESERVE_MIN_SOL = 8.0
+RESERVE_MAX_SOL = 35.0
+RECENT_ACTIVITY_SLOTS = 25
 RECENT_WINDOW_TRADES = 40
 
 # --- exit thresholds ---------------------------------------------------
-HARD_STOP = 0.84               # -16% vs entry price
-TRAIL_ARM = 1.22               # trailing stop arms at +22% peak
-TRAIL_FACTOR = 0.82            # exit if price <= peak * 0.82
-TAKE_PROFIT = 1.85             # +85% full exit
-TIME_STOP_SLOTS = 2600
-FLOW_REVERSAL_SELL_SHARE = 0.68
+HARD_STOP = 0.90               # -10% vs entry price
+TRAIL_ARM = 1.25               # trailing stop arms at +25% peak
+TRAIL_FACTOR = 0.80            # exit if price <= peak * 0.80
+TAKE_PROFIT = 2.20             # +120% full exit; let winners run
+TIME_STOP_SLOTS = 1500
+FLOW_REVERSAL_SELL_SHARE = 0.62
 FLOW_REVERSAL_MIN_TRADES = 8
 FLOW_REVERSAL_PRICE_CAP = 1.02
 INACTIVITY_SLOTS = 500
