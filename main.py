@@ -14,7 +14,7 @@ Design inventory (counts are load-bearing, not decoration):
     price, first price, peak price, last-trade slot, complete flag)
   * 10 entry gates that must all pass before a buy is considered
   * 1 momentum score ranking candidates when slots are scarce
-  * 5 position slots, size band 0.12-0.34 SOL scaled by score and
+  * 5 position slots, size band 0.09-0.26 SOL scaled by score and
     capped at 0.88% of the coin's real quote reserve
   * 6 exit rules: hard stop, trailing stop, take profit, time stop,
     flow reversal, inactivity
@@ -43,8 +43,8 @@ LAMPORTS_PER_SOL = 1_000_000_000
 MAX_OPEN_POSITIONS = 5
 MAX_ORDERS_PER_BATCH = 16
 GLOBAL_BUY_BUDGET = 50          # fewer, larger, proven trades only
-SIZE_MIN_SOL = 0.12
-SIZE_MAX_SOL = 0.34
+SIZE_MIN_SOL = 0.09
+SIZE_MAX_SOL = 0.26
 SIZE_FLOOR_SOL = 0.05          # never send a buy smaller than this
 RESERVE_CAP_FRACTION = 0.0088  # 0.88% of real quote reserve (< 1% cap)
 BUY_SLIPPAGE_BPS = 900

@@ -7,7 +7,7 @@ every sent order pays 0.000105 SOL of transaction fee whether it
 fills or not. A round trip therefore starts about 2.5% underwater
 before price impact. At 0.05 SOL per trade the fixed fee alone is
 0.42% of size. The only way through that friction is to trade fewer,
-larger, better-proven coins — hence 10 entry gates, a 0.12–0.34 SOL
+larger, better-proven coins — hence 10 entry gates, a 0.09–0.26 SOL
 size band, a 0.05 SOL floor, and a 50-buy global budget across the
 whole window. Local dev grading confirmed the direction: loosening
 toward ~100 round trips lost over 1 SOL to fees and dead coins,
@@ -33,7 +33,7 @@ parameters sit at the tested middle, not at an extreme.
   16% unique buyers (saturating at 30), 14% log real reserve, 12%
   recent price change. Ranking is score descending with mint
   ascending as the deterministic tie-break.
-- Sizing: 0.12 SOL at score 0 rising to 0.34 SOL at score 1, capped
+- Sizing: 0.09 SOL at score 0 rising to 0.26 SOL at score 1, capped
   at 0.88% of real quote reserve (under the 1%-per-batch cap), capped
   by free cash minus pending buys and a two-transaction-fee cushion,
   halved by the drawdown brake below 8.6 SOL equity.
@@ -57,7 +57,7 @@ parameters sit at the tested middle, not at an extreme.
 The expected profile is a modest win rate with asymmetric payoffs:
 losers are cut at −10% or on flow reversal, winners are allowed to
 run to the trailing stop or +120% take profit. Five slots at up to
-0.34 SOL keep worst-case exposure near 1.7 SOL, far inside the 50%
+0.26 SOL keep worst-case exposure near 1.3 SOL, far inside the 50%
 drawdown guardrail, while still sizing large enough that fixed fees
 are noise.
 

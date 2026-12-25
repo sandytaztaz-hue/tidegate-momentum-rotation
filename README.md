@@ -26,7 +26,7 @@ count — is the edge.
 - **1 momentum score** (buy share, capped price momentum, unique
   buyers, log reserve, recent price change) ranking candidates
   deterministically — score descending, mint ascending tie-break.
-- **5 position slots**, size band 0.12–0.34 SOL scaled by score,
+- **5 position slots**, size band 0.09–0.26 SOL scaled by score,
   capped at 0.88% of the coin's real quote reserve and by free cash
   after a fee cushion; buys under 0.05 SOL are skipped as fee food.
 - **6 exit rules**, always selling the whole position: hard stop at
