@@ -34,7 +34,9 @@ parameters sit at the tested middle, not at an extreme.
   recent price change. Ranking is score descending with mint
   ascending as the deterministic tie-break.
 - Sizing: 0.09 SOL at score 0 rising to 0.26 SOL at score 1, capped
-  at 0.88% of real quote reserve (under the 1%-per-batch cap), capped
+  at 0.68% of real quote reserve (under the 1%-per-batch cap; this
+  cap is the binding size control in practice, keeping each position
+  near 0.05–0.10 SOL), capped
   by free cash minus pending buys and a two-transaction-fee cushion,
   halved by the drawdown brake below 8.6 SOL equity.
 - 6 exits, whole position each time (partial sells pay the fixed fee
